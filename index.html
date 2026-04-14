@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora moderna e elegante com interface premium e animações suaves">
+    <title>Calculadora | Modern Calc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="calculator-container">
+        <div class="calculator" id="calculator">
+            <div class="display" id="display">
+                <div class="display-expression" id="display-expression"></div>
+                <div class="display-current" id="display-current">0</div>
+            </div>
+
+            <div class="buttons-grid">
+                <button class="btn btn-clear" id="btn-clear" data-action="clear">C</button>
+                <button class="btn btn-operator" id="btn-toggle" data-action="toggle">±</button>
+                <button class="btn btn-operator" id="btn-percent" data-action="percent">%</button>
+                <button class="btn btn-accent" id="btn-divide" data-action="operator" data-value="÷">÷</button>
+
+                <button class="btn btn-number" id="btn-7" data-action="number" data-value="7">7</button>
+                <button class="btn btn-number" id="btn-8" data-action="number" data-value="8">8</button>
+                <button class="btn btn-number" id="btn-9" data-action="number" data-value="9">9</button>
+                <button class="btn btn-accent" id="btn-multiply" data-action="operator" data-value="×">×</button>
+
+                <button class="btn btn-number" id="btn-4" data-action="number" data-value="4">4</button>
+                <button class="btn btn-number" id="btn-5" data-action="number" data-value="5">5</button>
+                <button class="btn btn-number" id="btn-6" data-action="number" data-value="6">6</button>
+                <button class="btn btn-accent" id="btn-subtract" data-action="operator" data-value="−">−</button>
+
+                <button class="btn btn-number" id="btn-1" data-action="number" data-value="1">1</button>
+                <button class="btn btn-number" id="btn-2" data-action="number" data-value="2">2</button>
+                <button class="btn btn-number" id="btn-3" data-action="number" data-value="3">3</button>
+                <button class="btn btn-accent" id="btn-add" data-action="operator" data-value="+">+</button>
+
+                <button class="btn btn-number btn-zero" id="btn-0" data-action="number" data-value="0">0</button>
+                <button class="btn btn-number" id="btn-decimal" data-action="decimal">.</button>
+                <button class="btn btn-equals" id="btn-equals" data-action="equals">=</button>
+            </div>
+        </div>
+
+        <p class="footer-text">Modern Calc &mdash; feito com ❤️</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0a0a0f;
+    --bg-calculator: rgba(18, 18, 28, 0.85);
+    --bg-display: rgba(10, 10, 18, 0.6);
+    --bg-number: rgba(255, 255, 255, 0.06);
+    --bg-number-hover: rgba(255, 255, 255, 0.12);
+    --bg-operator: rgba(139, 92, 246, 0.15);
+    --bg-operator-hover: rgba(139, 92, 246, 0.25);
+    --bg-clear: rgba(239, 68, 68, 0.15);
+    --bg-clear-hover: rgba(239, 68, 68, 0.25);
+
+    --accent-primary: #8b5cf6;
+    --accent-secondary: #a78bfa;
+    --accent-glow: rgba(139, 92, 246, 0.4);
+    --accent-equals: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    --accent-equals-hover: linear-gradient(135deg, #a78bfa, #7c3aed);
+
+    --text-primary: #f1f5f9;
+    --text-secondary: rgba(241, 245, 249, 0.5);
+    --text-operator: #a78bfa;
+    --text-clear: #f87171;
+
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-glow: rgba(139, 92, 246, 0.2);
+
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+
+    --shadow-calculator: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(139, 92, 246, 0.08);
+    --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-btn-active: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-medium: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Animated Background Orbs ===== */
+.background-effects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: float 20s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #8b5cf6, transparent 70%);
+    top: -10%;
+    left: -5%;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #6d28d9, transparent 70%);
+    bottom: -15%;
+    right: -10%;
+    animation-delay: -7s;
+}
+
+.orb-3 {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, #a78bfa, transparent 70%);
+    top: 50%;
+    left: 60%;
+    animation-delay: -14s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -40px) scale(1.05); }
+    50% { transform: translate(-20px, 20px) scale(0.95); }
+    75% { transform: translate(15px, 35px) scale(1.02); }
+}
+
+/* ===== Calculator Container ===== */
+.calculator-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.calculator {
+    width: 360px;
+    background: var(--bg-calculator);
+    backdrop-filter: blur(40px) saturate(1.5);
+    -webkit-backdrop-filter: blur(40px) saturate(1.5);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-calculator);
+    padding: 24px;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Display ===== */
+.display {
+    background: var(--bg-display);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.display-expression {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    min-height: 22px;
+    width: 100%;
+    text-align: right;
+    word-break: break-all;
+    transition: color var(--transition-fast);
+}
+
+.display-current {
+    font-size: 2.75rem;
+    font-weight: 600;
+    letter-spacing: -1px;
+    color: var(--text-primary);
+    width: 100%;
+    text-align: right;
+    word-break: break-all;
+    line-height: 1.2;
+    transition: font-size var(--transition-medium);
+}
+
+.display-current.shrink {
+    font-size: 2rem;
+}
+
+.display-current.shrink-more {
+    font-size: 1.5rem;
+}
+
+/* ===== Buttons Grid ===== */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* ===== Button Base ===== */
+.btn {
+    height: 64px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 60%);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.btn:active::after {
+    opacity: 1;
+}
+
+.btn:active {
+    transform: scale(0.94);
+    box-shadow: var(--shadow-btn-active);
+}
+
+/* Number Buttons */
+.btn-number {
+    background: var(--bg-number);
+    color: var(--text-primary);
+    border: 1px solid transparent;
+}
+
+.btn-number:hover {
+    background: var(--bg-number-hover);
+    border-color: var(--border-subtle);
+}
+
+/* Zero Button */
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* Operator Buttons */
+.btn-operator {
+    background: var(--bg-operator);
+    color: var(--text-operator);
+    border: 1px solid transparent;
+}
+
+.btn-operator:hover {
+    background: var(--bg-operator-hover);
+    border-color: var(--border-glow);
+}
+
+/* Accent Buttons (÷, ×, −, +) */
+.btn-accent {
+    background: var(--bg-operator);
+    color: var(--text-operator);
+    font-size: 1.4rem;
+    border: 1px solid transparent;
+}
+
+.btn-accent:hover {
+    background: var(--bg-operator-hover);
+    border-color: var(--border-glow);
+}
+
+.btn-accent.active {
+    background: var(--accent-primary);
+    color: #fff;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* Clear Button */
+.btn-clear {
+    background: var(--bg-clear);
+    color: var(--text-clear);
+    border: 1px solid transparent;
+}
+
+.btn-clear:hover {
+    background: var(--bg-clear-hover);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* Equals Button */
+.btn-equals {
+    background: var(--accent-equals);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    border: none;
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.btn-equals:hover {
+    background: var(--accent-equals-hover);
+    box-shadow: 0 6px 25px var(--accent-glow);
+}
+
+/* ===== Ripple Effect ===== */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(0);
+    animation: rippleAnim 0.5s ease-out;
+    pointer-events: none;
+}
+
+@keyframes rippleAnim {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ===== Footer ===== */
+.footer-text {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    animation: fadeIn 1s ease-out 0.4s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 420px) {
+    .calculator {
+        width: calc(100vw - 32px);
+        padding: 16px;
+        border-radius: var(--radius-md);
+    }
+
+    .buttons-grid {
+        gap: 8px;
+    }
+
+    .btn {
+        height: 56px;
+        font-size: 1.1rem;
+        border-radius: 10px;
+    }
+
+    .display {
+        padding: 16px 18px;
+        min-height: 90px;
+    }
+
+    .display-current {
+        font-size: 2.25rem;
+    }
+}
+
+@media (max-width: 340px) {
+    .btn {
+        height: 50px;
+        font-size: 1rem;
+    }
+
+    .display-current {
+        font-size: 1.8rem;
+    }
+}
