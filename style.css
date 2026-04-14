@@ -8,37 +8,37 @@
 }
 
 :root {
-    --bg-primary: #0a0a0f;
-    --bg-calculator: rgba(18, 18, 28, 0.85);
-    --bg-display: rgba(10, 10, 18, 0.6);
-    --bg-number: rgba(255, 255, 255, 0.06);
-    --bg-number-hover: rgba(255, 255, 255, 0.12);
-    --bg-operator: rgba(139, 92, 246, 0.15);
-    --bg-operator-hover: rgba(139, 92, 246, 0.25);
-    --bg-clear: rgba(239, 68, 68, 0.15);
-    --bg-clear-hover: rgba(239, 68, 68, 0.25);
+    --bg-primary: #f8fafc;
+    --bg-calculator: rgba(255, 255, 255, 0.85);
+    --bg-display: rgba(241, 245, 249, 0.6);
+    --bg-number: rgba(0, 0, 0, 0.03);
+    --bg-number-hover: rgba(0, 0, 0, 0.08);
+    --bg-operator: rgba(139, 92, 246, 0.1);
+    --bg-operator-hover: rgba(139, 92, 246, 0.2);
+    --bg-clear: rgba(239, 68, 68, 0.1);
+    --bg-clear-hover: rgba(239, 68, 68, 0.2);
 
-    --accent-primary: #8b5cf6;
-    --accent-secondary: #a78bfa;
-    --accent-glow: rgba(139, 92, 246, 0.4);
-    --accent-equals: linear-gradient(135deg, #8b5cf6, #6d28d9);
-    --accent-equals-hover: linear-gradient(135deg, #a78bfa, #7c3aed);
+    --accent-primary: #7c3aed;
+    --accent-secondary: #8b5cf6;
+    --accent-glow: rgba(124, 58, 237, 0.3);
+    --accent-equals: linear-gradient(135deg, #7c3aed, #6d28d9);
+    --accent-equals-hover: linear-gradient(135deg, #8b5cf6, #7c3aed);
 
-    --text-primary: #f1f5f9;
-    --text-secondary: rgba(241, 245, 249, 0.5);
-    --text-operator: #a78bfa;
-    --text-clear: #f87171;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-operator: #7c3aed;
+    --text-clear: #ef4444;
 
-    --border-subtle: rgba(255, 255, 255, 0.06);
-    --border-glow: rgba(139, 92, 246, 0.2);
+    --border-subtle: rgba(0, 0, 0, 0.08);
+    --border-glow: rgba(124, 58, 237, 0.2);
 
     --radius-lg: 24px;
     --radius-md: 16px;
     --radius-sm: 12px;
 
-    --shadow-calculator: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(139, 92, 246, 0.08);
-    --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.2);
-    --shadow-btn-active: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-calculator: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 80px rgba(139, 92, 246, 0.05);
+    --shadow-btn: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-btn-active: inset 0 2px 4px rgba(0, 0, 0, 0.1);
 
     --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
     --transition-medium: 300ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -219,7 +219,7 @@ body {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 60%);
+    background: radial-gradient(circle at center, rgba(0,0,0,0.05), transparent 60%);
     opacity: 0;
     transition: opacity var(--transition-fast);
 }
@@ -312,7 +312,7 @@ body {
 .ripple {
     position: absolute;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.1);
     transform: scale(0);
     animation: rippleAnim 0.5s ease-out;
     pointer-events: none;
